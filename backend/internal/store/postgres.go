@@ -2,7 +2,9 @@ package store
 
 import (
 	"context"
+	_ "embed"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -10,6 +12,9 @@ import (
 )
 
 var ErrNotFound = errors.New("not found")
+
+//go:embed schema.sql
+var schema string
 
 type Resource struct {
 	ID          int64     `json:"id"`
@@ -46,6 +51,15 @@ func Open(ctx context.Context, dsn string) (*Postgres, error) {
 	if e = p.Ping(ctx); e != nil {
 		p.Close()
 		return nil, e
+	}
+	for _, statement := range strings.Split(schema, ";") {
+		if strings.TrimSpace(statement) == "" {
+			continue
+		}
+		if _, e = p.Exec(ctx, statement); e != nil {
+			p.Close()
+			return nil, e
+		}
 	}
 	return &Postgres{p}, nil
 }

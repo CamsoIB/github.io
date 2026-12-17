@@ -4,13 +4,13 @@ API REST Go 1.23, PostgreSQL 17 et JSON. Ouvrir ce dossier dans VS Code. Les res
 
 ## Démarrer avec Docker
 
-`docker compose up --build` démarre PostgreSQL, applique `migrations/001_init.sql` au premier démarrage, puis lance l'API sur `http://localhost:8080`. L'API seule peut être lancée avec `DATABASE_URL=... go run ./cmd/api`.
+`docker compose up --build` démarre PostgreSQL puis l'API sur `http://localhost:8080`. Au démarrage, l'API applique le schéma idempotent à la base de données. L'API seule peut être lancée avec `DATABASE_URL=... go run ./cmd/api`.
 
-Le fichier `../render.yaml` décrit un déploiement Render de l'API et de PostgreSQL à partir de la racine du dépôt. Après création du service, définir la variable de dépôt GitHub Actions `VITE_API_URL` avec l'URL HTTPS de l'API et relancer le workflow Pages pour connecter le site publié à l'API distante.
+Le fichier `../render.yaml` décrit un déploiement Render de l'API et de PostgreSQL à partir de la racine du dépôt. Dans Render, créer un Blueprint depuis ce dépôt. Après création du service, ajouter la variable du dépôt GitHub `VITE_API_URL` avec l'URL HTTPS de l'API, puis relancer l'action Pages pour connecter le site publié à l'API distante.
 
 ## Interface web
 
-Le frontend React/Vite se trouve dans `bibliothèque-numérique-frontend/`. Depuis ce dossier, exécuter `npm run dev`; Vite transmet `/api` à `http://localhost:8080` par défaut (configurable avec `VITE_API_PROXY`). `VITE_API_URL` permet de définir l'origine de l'API pour un build déployé. Le catalogue, la recherche texte, le filtrage par matière/niveau et les liens de consultation utilisent l'API backend.
+Le frontend React/Vite se trouve dans `../bibliotheque/` du dépôt. Depuis ce dossier, exécuter `npm run dev`; Vite transmet `/api` à `http://localhost:8080` par défaut (configurable avec `VITE_API_PROXY`). `VITE_API_URL` permet de définir l'origine de l'API pour un build déployé. Le catalogue, la recherche texte, le filtrage par matière/niveau et les liens de consultation utilisent l'API backend.
 
 ## Routes
 
