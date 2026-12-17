@@ -25,7 +25,6 @@ function App() {
     description: string;
     technologies: string[];
     details: string;
-    link?: string;
   } | null>(null);
 
   useEffect(() => {
@@ -408,7 +407,6 @@ Les informations sur l’organisation cliente, les documents et l’infrastructu
       'PostgreSQL',
       'API REST'
     ],
-    link: 'https://camsoib.github.io/github.io/bibliotheque/',
     details: `Objectif :
 Faciliter la consultation, la recherche et la gestion des ressources pédagogiques au sein d’une plateforme centralisée.
 
@@ -424,9 +422,7 @@ Fonctionnalités pour les enseignants :
 • Suivi des consultations
 
 Architecture technique :
-Interface React avec Tailwind CSS, backend Go, base de données PostgreSQL et API REST.
-
-Démo : https://camsoib.github.io/github.io/bibliotheque/`
+Interface React avec Tailwind CSS, backend Go, base de données PostgreSQL et API REST.`
   },
   {
     title: 'Gestion de projets collaboratifs',
@@ -1089,11 +1085,6 @@ Mon expérience couvre également les API REST, SOAP et GraphQL, les bases de do
                       {selectedProject.details}
                     </p>
                   </div>
-                  {selectedProject.link && (
-                    <a href={selectedProject.link} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
-                      Ouvrir la démonstration <ArrowRight size={18} className="ml-2" />
-                    </a>
-                  )}
                 </div>
               </div>
             </div>
