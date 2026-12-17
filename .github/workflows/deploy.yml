@@ -33,6 +33,15 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      - name: Install library frontend dependencies
+        working-directory: bibliotheque
+        run: npm ci
+      - name: Build library frontend
+        working-directory: bibliotheque
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          OUT_DIR: ../dist/bibliotheque
+        run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

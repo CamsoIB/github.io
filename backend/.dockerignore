@@ -1,0 +1,6 @@
+.git
+.gopath
+.gocache
+bibliothèque-numérique-frontend
+**/node_modules
+**/dist
